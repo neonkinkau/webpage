@@ -5,123 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>neonkinkau - Coming Soon</title>
     <style>
+        :root {
+            --bg: #000000;
+            --neon-blue: #2fe3ff;
+            --neon-blue-glow: rgba(47, 227, 255, 0.7);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            height: 100%;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            background: var(--bg);
+        }
+
+        body {
+            position: relative;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
-            padding: 20px;
+            overflow: hidden;
         }
 
-        .container {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 60px 40px;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-        }
-
-        .logo {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 60px;
-            font-weight: bold;
-            color: white;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        h1 {
-            font-size: 2.5em;
-            color: #333;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-
-        .tagline {
-            font-size: 1.2em;
-            color: #666;
-            margin-bottom: 40px;
-            font-weight: 300;
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('https://raw.githubusercontent.com/neonkinkau/webpage/main/logo_nk2.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: contain;
+            opacity: 1;
         }
 
         .links {
+            position: relative;
+            z-index: 1;
             display: flex;
-            flex-direction: column;
-            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
         }
 
         .btn {
             display: inline-block;
-            padding: 15px 40px;
-            font-size: 1.1em;
+            padding: 10px 22px;
+            border-radius: 999px;
             text-decoration: none;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--neon-blue);
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(47, 227, 255, 0.8);
+            box-shadow: 0 0 10px var(--neon-blue-glow), 0 0 20px rgba(47, 227, 255, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-etsy {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-etsy:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        .coming-soon {
-            font-size: 1.1em;
-            color: #999;
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 1px solid #eee;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 40px 25px;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-
-            .tagline {
-                font-size: 1em;
-            }
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 16px var(--neon-blue-glow), 0 0 26px rgba(47, 227, 255, 0.45);
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo">NK</div>
-        
-        <h1>neonkinkau</h1>
-        <p class="tagline">Creative designs and beautiful creations</p>
-        
-        <div class="links">
-            <a href="https://www.etsy.com/shop/neonkinkau" class="btn btn-etsy">Visit My Etsy Shop</a>
-        </div>
-        
-        <p class="coming-soon">🎉 More exciting things coming soon...</p>
+    <div class="links">
+        <a href="https://www.etsy.com/shop/neonkinkau" class="btn">Etsy Shop</a>
+        <a href="https://www.instagram.com/neonkinkau/" class="btn">Instagram</a>
     </div>
 </body>
 </html>
